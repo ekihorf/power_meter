@@ -29,6 +29,15 @@ function(stm32_configure_project)
     set(HAL_DRIVER_PATH ${STM32_CUBE_PATH}/Drivers/${STM32_MCU_FAMILY}_HAL_Driver PARENT_SCOPE)
     set(CMSIS_PATH ${STM32_CUBE_PATH}/Drivers/CMSIS PARENT_SCOPE)
 
+    # Convert relative paths to absolute paths
+    if(NOT IS_ABSOLUTE ${STM32_CUBE_PATH})
+        set(STM32_CUBE_PATH "${CMAKE_SOURCE_DIR}/${STM32_CUBE_PATH}")
+    endif()
+    
+    if(STM32_RTT_PATH AND NOT IS_ABSOLUTE ${STM32_RTT_PATH})
+        set(STM32_RTT_PATH "${CMAKE_SOURCE_DIR}/${STM32_RTT_PATH}")
+    endif()
+
     # Check if STM32Cube submodule is initialized
     if(NOT EXISTS ${STM32_CUBE_PATH}/Drivers)
         message(FATAL_ERROR "${STM32_CUBE_PATH} submodule not found or not initialized. Please run:\n"
@@ -98,6 +107,9 @@ function(stm32_create_executable TARGET_NAME)
 
     # Create executable
     add_executable(${TARGET_NAME} ${STM32_SOURCES} ${HAL_SOURCES} ${RTT_SOURCES} ${STM32_STARTUP_FILE})
+
+    # Set output name with .elf extension
+    set_target_properties(${TARGET_NAME} PROPERTIES OUTPUT_NAME "${TARGET_NAME}.elf")
 
     # Set linker script
     if(STM32_LINKER_SCRIPT)

@@ -4,7 +4,7 @@
         {
             "name": "Debug (Flash + Debug)",
             "cwd": "${workspaceFolder}",
-            "executable": "${workspaceFolder}/build/stm32-blink-project.elf",
+            "executable": "${workspaceFolder}/build/stm32f042_blink.elf",
             "request": "launch",
             "type": "cortex-debug",
             "runToEntryPoint": "main",
@@ -22,7 +22,7 @@
         {
             "name": "Debug (Attach Only)",
             "cwd": "${workspaceFolder}",
-            "executable": "${workspaceFolder}/build/stm32-blink-project.elf",
+            "executable": "${workspaceFolder}/build/stm32f042_blink.elf",
             "request": "attach",
             "type": "cortex-debug",
             "servertype": "jlink",
@@ -37,7 +37,7 @@
         {
             "name": "Debug (OpenOCD Flash + Debug)",
             "cwd": "${workspaceFolder}",
-            "executable": "${workspaceFolder}/build/stm32-blink-project.elf",
+            "executable": "${workspaceFolder}/build/stm32f042_blink.elf",
             "request": "launch",
             "type": "cortex-debug",
             "runToEntryPoint": "main",
@@ -57,7 +57,7 @@
         {
             "name": "Debug (OpenOCD Attach Only)",
             "cwd": "${workspaceFolder}",
-            "executable": "${workspaceFolder}/build/stm32-blink-project.elf",
+            "executable": "${workspaceFolder}/build/stm32f042_blink.elf",
             "request": "attach",
             "type": "cortex-debug",
             "servertype": "openocd",
