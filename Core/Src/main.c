@@ -9,33 +9,51 @@
 #include "stm32f0xx_ll_dma.h"
 #include "stm32f0xx_ll_gpio.h"
 
+#include "timer.h"
+#include "log.h"
+
 /* LED is connected to PA4 on STM32F042F6P6 (adjust according to your board) */
 #define LED_PORT GPIOA
 #define LED_PIN  LL_GPIO_PIN_4
 
-/* SysTick tick counter */
-static volatile uint32_t tick_count = 0;
-
 void system_clock_config(void);
 static void gpio_init(void);
-uint32_t get_tick(void);
-void delay_ms(uint32_t ms);
 
 int main(void)
 {
     /* Configure the system clock */
     system_clock_config();
 
+    /* Initialize system timer */
+    timer_init();
+
+    /* Initialize logging */
+    log_init();
+
     /* Initialize all configured peripherals */
     gpio_init();
+
+    log_info("STM32F042F6P6 LED Blink Example");
+    log_info("LED connected to PA4");
+    log_debug("Starting main loop...");
+    log_warning("This is a warning message");
+    log_error("This is an error message");
+
+    uint32_t loop_count = 0;
 
     /* Infinite loop */
     while (1) {
         /* Toggle LED */
         LL_GPIO_TogglePin(LED_PORT, LED_PIN);
 
+        if (LL_GPIO_IsOutputPinSet(LED_PORT, LED_PIN)) {
+            log_debug("LED ON (loop: %u)", ++loop_count);
+        } else {
+            log_debug("LED OFF (loop: %u)", loop_count);
+        }
+
         /* Delay for 500ms */
-        delay_ms(500);
+        timer_delay_ms(500);
     }
 }
 
@@ -65,9 +83,6 @@ void system_clock_config(void)
 
     /* Update SystemCoreClock global variable */
     LL_SetSystemCoreClock(8000000);
-
-    /* Configure SysTick for 1ms tick */
-    SysTick_Config(8000000 / 1000);
 }
 
 /**
@@ -92,43 +107,6 @@ static void gpio_init(void)
     gpio_init_struct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
     gpio_init_struct.Pull = LL_GPIO_PULL_NO;
     LL_GPIO_Init(LED_PORT, &gpio_init_struct);
-}
-
-/**
- * @brief  Get current tick count
- * @param  None
- * @retval Current tick count in milliseconds
- */
-uint32_t get_tick(void)
-{
-    return tick_count;
-}
-
-/**
- * @brief  SysTick-based delay function
- * @param  ms: delay in milliseconds
- * @retval None
- */
-void delay_ms(uint32_t ms)
-{
-    uint32_t start_tick = get_tick();
-
-    /* Wait until the specified time has elapsed */
-    while ((get_tick() - start_tick) < ms) {
-        /* Could add low power mode here if needed */
-        __NOP();
-    }
-}
-
-/**
- * @brief  SysTick interrupt handler
- * @param  None
- * @retval None
- */
-void SysTick_Handler(void)
-{
-    /* Increment tick counter every millisecond */
-    tick_count++;
 }
 
 /**
