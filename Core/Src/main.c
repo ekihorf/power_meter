@@ -36,8 +36,6 @@ int main(void)
     log_info("STM32F042F6P6 LED Blink Example");
     log_info("LED connected to PA4");
     log_debug("Starting main loop...");
-    log_warning("This is a warning message");
-    log_error("This is an error message");
 
     uint32_t loop_count = 0;
 

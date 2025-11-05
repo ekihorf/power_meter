@@ -66,34 +66,10 @@ static void log_internal(log_level_t level, const char* format, va_list args)
 #endif
 }
 
-void log_debug(const char* format, ...)
+void log_message(log_level_t level, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    log_internal(LOG_LEVEL_DEBUG, format, args);
-    va_end(args);
-}
-
-void log_info(const char* format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    log_internal(LOG_LEVEL_INFO, format, args);
-    va_end(args);
-}
-
-void log_warning(const char* format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    log_internal(LOG_LEVEL_WARNING, format, args);
-    va_end(args);
-}
-
-void log_error(const char* format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    log_internal(LOG_LEVEL_ERROR, format, args);
+    log_internal(level, format, args);
     va_end(args);
 }
