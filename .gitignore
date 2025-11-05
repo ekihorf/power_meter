@@ -1,0 +1,30 @@
+# Build artifacts
+build/
+
+# VS Code user-specific settings
+.vscode/settings.json
+
+# Generated J-Link scripts (keep manual ones)
+build/*_jlink.jlink
+
+# IDE files
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.bak
+*.tmp
+*.temp
+
+# Log files
+*.log

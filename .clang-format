@@ -1,0 +1,29 @@
+---
+Language:        Cpp
+AllowShortEnumsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Empty
+AlignAfterOpenBracket: Align
+AlignArrayOfStructures: None
+AlignConsecutiveMacros:
+  Enabled:         true
+  AcrossEmptyLines: true
+  AcrossComments:  true
+  AlignCompound:   false
+  AlignFunctionPointers: false
+  PadOperators:    false
+AlignConsecutiveShortCaseStatements:
+  Enabled:         true
+  AcrossEmptyLines: true
+  AcrossComments:  true
+  AlignCaseArrows: false
+  AlignCaseColons: false
+AlignTrailingComments:
+  Kind:            Always
+  OverEmptyLines:  0
+BinPackArguments: false
+BreakBeforeBraces: Linux
+ColumnLimit:     120
+IndentWidth:     4
+SortIncludes: false

@@ -1,0 +1,16 @@
+# J-Link script for manual flashing
+# Usage: JLinkExe -CommandFile flash_manual.jlink
+
+# Reset and halt target
+r
+h
+
+# Load the hex file (update path as needed)
+loadfile build/stm32-blink-project.hex
+
+# Reset and run
+r
+g
+
+# Exit J-Link
+exit

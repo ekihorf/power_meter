@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "name": "STM32F042F6",
+            "includePath": [
+                "${workspaceFolder}/Core/Inc",
+                "${workspaceFolder}/STM32CubeF0/Drivers/STM32F0xx_HAL_Driver/Inc",
+                "${workspaceFolder}/STM32CubeF0/Drivers/CMSIS/Device/ST/STM32F0xx/Include",
+                "${workspaceFolder}/STM32CubeF0/Drivers/CMSIS/Include"
+            ],
+            "defines": [
+                "USE_FULL_LL_DRIVER",
+                "STM32F042x6",
+                "ARM_MATH_CM0PLUS"
+            ],
+            "compilerPath": "/usr/bin/arm-none-eabi-gcc",
+            "cStandard": "c23",
+            "intelliSenseMode": "gcc-arm",
+            "configurationProvider": "ms-vscode.cmake-tools",
+            "compilerArgs": [
+                "-mcpu=cortex-m0plus",
+                "-mthumb",
+                "-mfloat-abi=soft"
+            ]
+        }
+    ],
+    "version": 4
+}
